@@ -1,0 +1,7 @@
+assets/uploads/*
+!assets/uploads/.htaccess
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

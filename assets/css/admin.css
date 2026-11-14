@@ -1,0 +1,16 @@
+.card { background: #fff; border: 1px solid #edf1f0; border-radius: 1.25rem; box-shadow: 0 8px 24px -16px rgba(5, 71, 58, .22); }
+.inp { width: 100%; padding: .6rem .85rem; background: #fff; border: 1px solid #d6dcdb; border-radius: .75rem; transition: border-color .2s, box-shadow .2s; }
+.inp:focus { outline: none; border-color: #2a947d; box-shadow: 0 0 0 3px rgba(42, 148, 125, .18); }
+.inp.is-invalid { border-color: #f87171; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: .6rem 1.1rem; border-radius: .75rem; font-weight: 700; transition: background .2s; }
+.btn-primary { background: #0b6e57; color: #fff; }
+.btn-primary:hover { background: #05473a; }
+.btn-ghost { background: #fff; border: 1px solid #d6dcdb; }
+.btn-ghost:hover { background: #f6f8f8; }
+.btn-sm { padding: .4rem .8rem; font-size: .75rem; }
+.th { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #6b7280; }
+.label { display: block; margin-bottom: .375rem; font-weight: 600; }
+.hint { margin-top: .25rem; font-size: .75rem; color: #6b7280; }
+.file-input { display: block; width: 100%; font-size: .875rem; }
+.file-input::file-selector-button { margin-right: .75rem; padding: .5rem 1rem; border: 0; border-radius: .5rem; background: #e7f3f0; color: #0b6e57; font-weight: 600; cursor: pointer; }
+.en-box { border: 1px dashed #9fd3c6; background: #f5fbf9; border-radius: 1rem; }

@@ -1,0 +1,5 @@
+# Cegah file script yang ter-upload dijalankan
+<FilesMatch "\.(php|phtml|php\d|phar|pl|py|cgi|sh)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes
