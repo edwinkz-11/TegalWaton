@@ -3,7 +3,7 @@
 return [
     'site.name'        => 'Tegalwaton Tourism Village',
     'site.description' => 'Tegalwaton tourism village in Tengaran, Semarang Regency: a historic horse racing arena, the Senjoyo spring and beautiful mountain scenery.',
-    'site.logo_alt'    => 'Tegalwaton Village logo',
+    'site.logo_alt'    => 'Semarang Regency emblem',
 
     'nav.home'      => 'Home',
     'nav.tentang'   => 'About',
