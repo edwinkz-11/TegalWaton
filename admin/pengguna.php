@@ -83,7 +83,7 @@ require '_header.php';
                     <?php foreach ($accounts as $account): $isMe = (int) $account['id'] === $me; ?>
                         <tr class="align-top">
                             <td class="px-6 py-3"><p class="font-semibold"><?= e($account['nama']) ?><?= $isMe ? ' <span class="text-xs text-gray-400">(Anda)</span>' : '' ?></p><p class="text-xs text-gray-500"><?= e($account['email']) ?></p></td>
-                            <td class="px-3 py-3"><span class="text-[11px] font-bold px-2.5 py-1 rounded-full <?= $account['role'] === 'admin' ? 'bg-brand-light text-brand-deep' : 'bg-amber-100 text-amber-800' ?>"><?= $account['role'] === 'admin' ? 'Admin' : 'Menunggu' ?></span></td>
+                            <td class="px-3 py-3"><span class="status-tag <?= $account['role'] === 'admin' ? 'is-strong' : '' ?>"><?= $account['role'] === 'admin' ? 'Admin' : 'Menunggu' ?></span></td>
                             <td class="px-3 py-3 text-gray-600 whitespace-nowrap"><?= format_date($account['created_at']) ?></td>
                             <td class="px-6 py-3">
                                 <div class="flex flex-wrap justify-end gap-3 text-xs font-semibold">

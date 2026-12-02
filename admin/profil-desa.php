@@ -60,7 +60,7 @@ $facilities = query_all('SELECT * FROM fasilitas ORDER BY urutan, id');
 
 $pageTitle = 'Profil Desa';
 $adminMenu = 'profil';
-$pageActions = '<a href="../tentang.php" target="_blank" class="btn btn-ghost">Lihat halaman Tentang ↗</a>';
+$pageActions = '<a href="../tentang.php" target="_blank" class="btn btn-ghost">Lihat halaman Tentang</a>';
 require '_header.php';
 ?>
 
@@ -117,7 +117,7 @@ require '_header.php';
             <?php foreach ($facilities as $facility): ?>
                 <details class="border border-gray-200 rounded-xl group">
                     <summary class="cursor-pointer list-none p-4 flex justify-between gap-3">
-                        <span class="font-semibold text-gray-900"><?= e($facility['judul']) ?><?php if (trim($facility['judul_en']) === ''): ?> <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 rounded">EN</span><?php endif; ?></span>
+                        <span class="font-semibold text-gray-900"><?= e($facility['judul']) ?><?php if (trim($facility['judul_en']) === ''): ?> <span class="status-tag">EN kosong</span><?php endif; ?></span>
                         <span class="text-xs text-brand-dark font-bold group-open:hidden">Ubah</span>
                     </summary>
                     <div class="px-4 pb-4 space-y-3">

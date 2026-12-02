@@ -68,7 +68,7 @@ $params = [];
 if ($type)                          { $conditions[] = 'tipe = ?'; $params[] = $type; }
 if ($destinationFilter === 'umum')  { $conditions[] = 'wisata_id IS NULL'; }
 elseif ($destinationFilter)         { $conditions[] = 'wisata_id = ?'; $params[] = $destinationFilter; }
-if ($search !== '')                 { $conditions[] = '(judul LIKE ? OR judul_en LIKE ?)'; array_push($params, "%$search%", "%$search%"); }
+if ($search !== '')                 { $conditions[] = '(judul LIKE ? OR judul_en LIKE ?)'; array_push($params, like_pattern($search), like_pattern($search)); }
 $where = $conditions ? 'WHERE ' . implode(' AND ', $conditions) : '';
 
 $total = (int) query_value("SELECT COUNT(*) FROM galleries $where", $params);
@@ -79,7 +79,7 @@ $link = fn(array $changes) => '?' . http_build_query(array_filter(array_merge($f
 
 $pageTitle = 'Galeri';
 $adminMenu = 'galeri';
-$pageActions = '<a href="../galeri.php" target="_blank" class="btn btn-ghost">Lihat di website ↗</a>';
+$pageActions = '<a href="../galeri.php" target="_blank" class="btn btn-ghost">Lihat di website</a>';
 require '_header.php';
 ?>
 
@@ -87,7 +87,7 @@ require '_header.php';
 
 <details class="card p-6 mb-6 group" <?= !$items && !$filters ? 'open' : '' ?>>
     <summary class="cursor-pointer font-bold text-brand-dark list-none flex items-center gap-2">
-        <span class="w-6 h-6 rounded-full bg-brand-dark text-white flex items-center justify-center group-open:rotate-45 transition">+</span> Unggah media baru
+        <span class="w-6 h-6 rounded bg-brand-dark text-white flex items-center justify-center group-open:rotate-45 transition">+</span> Unggah media baru
     </summary>
     <form method="POST" enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
         <?= csrf_field() ?><input type="hidden" name="action" value="upload">
@@ -149,7 +149,7 @@ require '_header.php';
                  data-src="<?= $youtube ? 'https://www.youtube.com/embed/' . $youtube . '?autoplay=1' : ($isPhoto ? $thumb : e(asset($item['file']))) ?>">
                 <img src="<?= $thumb ?>" alt="<?= e($item['judul']) ?>" loading="lazy" class="w-full h-full object-cover cursor-zoom-in">
                 <span class="absolute top-2 left-2 text-[10px] font-bold uppercase bg-white/90 rounded px-2 py-0.5"><?= $item['tipe'] ?></span>
-                <?php if (!$isPhoto): ?><span class="absolute inset-0 flex items-center justify-center pointer-events-none"><span class="w-10 h-10 rounded-full bg-black/55 text-white flex items-center justify-center pl-0.5">▶</span></span><?php endif; ?>
+                <?php if (!$isPhoto): ?><span class="absolute inset-0 flex items-center justify-center pointer-events-none"><span class="rounded bg-black/70 text-white text-xs font-semibold px-2.5 py-1">Putar</span></span><?php endif; ?>
             </div>
             <form method="POST" class="p-3 space-y-1.5">
                 <?= csrf_field() ?><input type="hidden" name="action" value="update"><input type="hidden" name="id" value="<?= $item['id'] ?>">

@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $pageTitle = $id ? 'Edit Event' : 'Tambah Event';
 $adminMenu = 'event';
-$pageActions = '<a href="event.php" class="btn btn-ghost">← Kembali</a>';
+$pageActions = '<a href="event.php" class="btn btn-ghost">Kembali</a>';
 require '_header.php';
 
 $input = function (string $name, string $label, string $placeholder = '') use ($event, $errors, $textFields) {

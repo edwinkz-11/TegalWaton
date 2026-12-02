@@ -3,14 +3,18 @@
     overlay.className = 'lightbox';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.style.cssText = 'position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:56px 16px;background:rgba(0,0,0,.92)';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:64px 16px;background:rgba(0,0,0,.92)';
+    const labels = document.documentElement.lang === 'en'
+        ? { close: 'Close', prev: 'Previous', next: 'Next' }
+        : { close: 'Tutup', prev: 'Sebelumnya', next: 'Berikutnya' };
+    const buttonStyle = 'position:absolute;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.5);border-radius:3px;padding:8px 14px;font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer';
     overlay.innerHTML = `
-        <button type="button" data-action="close" aria-label="Close" style="position:absolute;top:12px;right:20px;color:#fff;font-size:40px;line-height:1;background:none;border:0;cursor:pointer">&times;</button>
-        <button type="button" data-action="prev" aria-label="Previous" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:999px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer">&#8249;</button>
-        <button type="button" data-action="next" aria-label="Next" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:999px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer">&#8250;</button>
+        <button type="button" data-action="close" style="${buttonStyle};top:14px;right:16px">${labels.close}</button>
+        <button type="button" data-action="prev" style="${buttonStyle};left:12px;top:50%;transform:translateY(-50%)">${labels.prev}</button>
+        <button type="button" data-action="next" style="${buttonStyle};right:12px;top:50%;transform:translateY(-50%)">${labels.next}</button>
         <figure style="margin:0;width:100%;max-width:1100px;display:flex;flex-direction:column;align-items:center">
             <div data-slot="media" style="width:100%;display:flex;justify-content:center"></div>
-            <figcaption data-slot="caption" style="margin-top:12px;color:rgba(255,255,255,.9);font:14px/1.4 sans-serif;text-align:center"></figcaption>
+            <figcaption data-slot="caption" style="margin-top:12px;color:rgba(255,255,255,.9);font:14px/1.4 Inter,system-ui,sans-serif;text-align:center"></figcaption>
         </figure>`;
 
     const part = name => overlay.querySelector(`[data-slot="${name}"], [data-action="${name}"]`);
@@ -29,18 +33,18 @@
         if (kind === 'youtube') {
             const frame = document.createElement('iframe');
             Object.assign(frame, { src: source, allow: 'autoplay; encrypted-media; fullscreen', allowFullscreen: true });
-            frame.style.cssText = 'width:100%;aspect-ratio:16/9;border:0;border-radius:10px';
+            frame.style.cssText = 'width:100%;aspect-ratio:16/9;border:0;border-radius:3px';
             return frame;
         }
         if (kind === 'video') {
             const video = document.createElement('video');
             Object.assign(video, { src: source, controls: true, autoplay: true, playsInline: true });
-            video.style.cssText = 'max-width:100%;max-height:78vh;border-radius:10px;background:#000';
+            video.style.cssText = 'max-width:100%;max-height:78vh;border-radius:3px;background:#000';
             return video;
         }
         const image = document.createElement('img');
         Object.assign(image, { src: source, alt: captionOf(element) });
-        image.style.cssText = 'max-width:100%;max-height:78vh;border-radius:10px;object-fit:contain';
+        image.style.cssText = 'max-width:100%;max-height:78vh;border-radius:3px;object-fit:contain';
         return image;
     }
 
@@ -49,7 +53,7 @@
         part('media').replaceChildren(createMedia(element));
         const caption = captionOf(element);
         const counter = items.length > 1 ? `${index + 1} / ${items.length}` : '';
-        part('caption').textContent = [counter, caption].filter(Boolean).join('  ·  ');
+        part('caption').textContent = [counter, caption].filter(Boolean).join('  |  ');
         part('prev').style.display = part('next').style.display = items.length > 1 ? '' : 'none';
     }
 

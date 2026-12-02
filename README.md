@@ -6,7 +6,7 @@ Website tersedia dalam **dua bahasa (Indonesia & Inggris)**, menampilkan destina
 
 ![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4?logo=php&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-5.7%2B%20%2F%20MariaDB-4479A1?logo=mysql&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-CDN-38B2AC?logo=tailwindcss&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4%20(build)-38B2AC?logo=tailwindcss&logoColor=white)
 ![Tanpa framework](https://img.shields.io/badge/Native-PHP%20%2B%20PDO-2a947d)
 
 ![Beranda](docs/screenshots/beranda.jpg)
@@ -104,7 +104,7 @@ Fitur lain:
 1. **Salin proyek** ke folder web server, misalnya `C:\xampp\htdocs\desa-tegalwaton`.
 2. **Jalankan** Apache dan MySQL dari XAMPP Control Panel.
 3. **Import database:** buka `http://localhost/phpmyadmin`, pilih tab **Import**, lalu pilih file `database/db_tegalwaton.sql`. File ini otomatis membuat database `db_tegalwaton` beserta data awalnya.
-4. **Sesuaikan koneksi** di `config/database.php` jika user/password MySQL Anda bukan `root` tanpa password.
+4. **Sesuaikan koneksi:** salin `config/.env.example` menjadi `config/.env`, lalu isi `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`. File `.env` tidak ikut Git. Tanpa file ini dipakai default XAMPP (`root` tanpa password).
 5. **Buka website** di `http://localhost/desa-tegalwaton/`.
 6. **Masuk ke panel admin** di `http://localhost/desa-tegalwaton/admin/`.
 
@@ -114,7 +114,16 @@ Fitur lain:
 |---|---|
 | `admin@tegalwaton.id` | `admin123` |
 
-> Segera ganti password di menu **Pengaturan**. Panel admin menampilkan peringatan selama password bawaan masih dipakai.
+> Saat login pertama dengan password bawaan, panel admin memaksa Anda mengganti password di menu **Pengaturan** sebelum halaman lain bisa dibuka.
+
+### Mengubah tampilan (opsional)
+
+CSS Tailwind sudah dikompilasi ke `assets/css/tailwind.css` sehingga website tidak memakai CDN. Jika Anda mengubah kelas Tailwind di file PHP, bangun ulang dengan Node.js:
+
+```bash
+npm install
+npm run build
+```
 
 ### Setelah instalasi
 

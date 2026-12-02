@@ -1,6 +1,9 @@
 <?php
 
 const SESSION_IDLE_LIMIT = 7200;
+const SESSION_REMEMBER_LIMIT = 2592000;
+const DEFAULT_ADMIN_PASSWORD = 'admin123';
+const REGISTER_MAX_PER_HOUR = 5;
 const LOGIN_MAX_ATTEMPTS = 5;
 const LOGIN_LOCK_MINUTES = 15;
 const CONTACT_COOLDOWN   = 30;
@@ -135,7 +138,8 @@ function require_admin(): void
     if (!$user) {
         redirect('login.php');
     }
-    if (time() - ($_SESSION['last_activity'] ?? time()) > SESSION_IDLE_LIMIT) {
+    $idleLimit = empty($_SESSION['remember']) ? SESSION_IDLE_LIMIT : SESSION_REMEMBER_LIMIT;
+    if (time() - ($_SESSION['last_activity'] ?? time()) > $idleLimit) {
         unset($_SESSION['user']);
         flash('error', 'Sesi berakhir karena tidak ada aktivitas. Silakan login kembali.');
         redirect('login.php');
@@ -148,6 +152,13 @@ function require_admin(): void
     }
     $_SESSION['user'] = $fresh;
     $_SESSION['last_activity'] = time();
+
+    // Akun yang masih memakai password bawaan hanya boleh membuka halaman Pengaturan dan keluar.
+    $current = basename($_SERVER['SCRIPT_NAME'] ?? '');
+    if (!empty($_SESSION['must_change_password']) && !in_array($current, ['pengaturan.php', 'logout.php'], true)) {
+        flash('error', 'Ganti password bawaan terlebih dahulu sebelum memakai panel admin.');
+        redirect('pengaturan.php');
+    }
 }
 
 function client_ip(): string
@@ -165,6 +176,22 @@ function record_login_failure(string $email): void
 {
     execute('INSERT INTO login_attempts (ip, email, created_at) VALUES (?, ?, ?)', [client_ip(), mb_substr($email, 0, 150), db_now()]);
     execute('DELETE FROM login_attempts WHERE created_at < ?', [date('Y-m-d H:i:s', time() - 86400)]);
+}
+
+function register_throttled(): bool
+{
+    $since = date('Y-m-d H:i:s', time() - 3600);
+    return (int) query_value("SELECT COUNT(*) FROM login_attempts WHERE ip = ? AND email = 'register' AND created_at >= ?", [client_ip(), $since]) >= REGISTER_MAX_PER_HOUR;
+}
+
+function record_register_attempt(): void
+{
+    execute("INSERT INTO login_attempts (ip, email, created_at) VALUES (?, 'register', ?)", [client_ip(), db_now()]);
+}
+
+function like_pattern(string $term): string
+{
+    return '%' . addcslashes($term, '%_\\') . '%';
 }
 
 function clear_login_failures(): void
@@ -193,7 +220,7 @@ function save_setting(string $key, string $value): void
 
 function count_visitor(): void
 {
-    if (!empty($_SESSION['visited'])) {
+    if (!empty($_SESSION['visited']) || preg_match('/bot|crawl|spider|slurp|preview|monitor|curl|wget/i', (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''))) {
         return;
     }
     $_SESSION['visited'] = true;

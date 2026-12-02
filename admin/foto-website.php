@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $pageTitle = 'Foto Website';
 $adminMenu = 'foto';
-$pageActions = '<a href="../index.php" target="_blank" class="btn btn-ghost">Lihat website ↗</a>';
+$pageActions = '<a href="../index.php" target="_blank" class="btn btn-ghost">Lihat website</a>';
 require '_header.php';
 ?>
 
@@ -46,7 +46,7 @@ require '_header.php';
         <article id="<?= $slot ?>" class="card overflow-hidden flex flex-col scroll-mt-24">
             <div class="relative h-44 bg-gray-100">
                 <img src="<?= site_photo($slot) ?>" alt="<?= e($label) ?>" data-zoom data-caption="<?= e($label) ?>" class="w-full h-full <?= $slot === 'foto_logo' ? 'object-contain p-6 bg-brand' : 'object-cover' ?>">
-                <span class="absolute top-3 left-3 text-[10px] font-bold px-2 py-0.5 rounded-full <?= $uploaded ? 'bg-emerald-500 text-white' : ($hasPhoto ? 'bg-white/90 text-gray-700' : 'bg-amber-400 text-amber-950') ?>">
+                <span class="absolute top-3 left-3 text-[10px] font-bold px-2 py-0.5 rounded <?= $uploaded ? 'bg-brand-deep text-white' : 'bg-white text-gray-700' ?>">
                     <?= $uploaded ? 'Foto upload' : ($hasPhoto ? 'Foto bawaan' : 'Kosong') ?>
                 </span>
             </div>

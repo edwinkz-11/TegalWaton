@@ -43,7 +43,7 @@ $today = date('Y-m-d');
 
 $conditions = [];
 $params = [];
-if ($search !== '') { $conditions[] = '(judul LIKE ? OR judul_en LIKE ? OR lokasi LIKE ?)'; array_push($params, "%$search%", "%$search%", "%$search%"); }
+if ($search !== '') { $conditions[] = '(judul LIKE ? OR judul_en LIKE ? OR lokasi LIKE ?)'; array_push($params, like_pattern($search), like_pattern($search), like_pattern($search)); }
 if ($category)      { $conditions[] = 'kategori = ?'; $params[] = $category; }
 if ($status)        { $conditions[] = 'status = ?'; $params[] = $status; }
 if ($period)        { $conditions[] = $period === 'mendatang' ? 'tanggal >= ?' : 'tanggal < ?'; $params[] = $today; }
@@ -64,7 +64,7 @@ $pageLink = fn(int $target) => '?' . http_build_query($filters + ['page' => $tar
 
 $pageTitle = 'Event';
 $adminMenu = 'event';
-$pageActions = '<a href="../event.php" target="_blank" class="btn btn-ghost">Lihat di website ↗</a><a href="event-export.php?' . e(http_build_query($filters)) . '" class="btn btn-ghost">⬇ Ekspor CSV</a><a href="event-form.php" class="btn btn-primary">+ Tambah Event</a>';
+$pageActions = '<a href="../event.php" target="_blank" class="btn btn-ghost">Lihat di website</a><a href="event-export.php?' . e(http_build_query($filters)) . '" class="btn btn-ghost">⬇ Ekspor CSV</a><a href="event-form.php" class="btn btn-primary">+ Tambah Event</a>';
 require '_header.php';
 ?>
 
@@ -102,13 +102,13 @@ require '_header.php';
                             <div class="flex items-center gap-3">
                                 <img src="<?= $event['gambar'] ? media_url($event['gambar'], $event['judul']) : placeholder($event['judul']) ?>" alt="" class="w-11 h-11 rounded-lg object-contain bg-white border border-gray-100">
                                 <div>
-                                    <p class="font-semibold text-gray-900"><?= e($event['judul']) ?><?php if (trim($event['judul_en']) === ''): ?> <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 rounded" title="Versi Inggris belum diisi">EN</span><?php endif; ?></p>
+                                    <p class="font-semibold text-gray-900"><?= e($event['judul']) ?><?php if (trim($event['judul_en']) === ''): ?> <span class="status-tag" title="Versi Inggris belum diisi">EN kosong</span><?php endif; ?></p>
                                     <p class="text-xs text-gray-500"><?= e($event['lokasi']) ?></p>
                                 </div>
                             </div>
                         </td>
                         <td class="px-3 py-3 whitespace-nowrap <?= $isPast ? 'text-gray-400' : '' ?>"><?= format_date($event['tanggal']) ?><?= $isPast ? '<br><span class="text-[10px]">sudah lewat</span>' : '' ?></td>
-                        <td class="px-3 py-3"><span class="text-[10px] font-semibold px-2.5 py-1 rounded-full <?= $event['kategori'] === 'sports' ? 'bg-emerald-100 text-emerald-800' : 'bg-indigo-100 text-indigo-800' ?>"><?= e(event_category_label($event['kategori'])) ?></span></td>
+                        <td class="px-3 py-3"><span class="status-tag"><?= e(event_category_label($event['kategori'])) ?></span></td>
                         <td class="px-3 py-3 font-medium <?= $event['status'] === 'active' ? 'text-brand-dark' : 'text-gray-500' ?>">● <?= STATUS_EVENT[$event['status']] ?? e($event['status']) ?></td>
                         <td class="px-3 py-3 text-xs"><?= STATUS_TIKET[$event['status_tiket']] ?? e($event['status_tiket']) ?></td>
                         <td class="px-5 py-3">
