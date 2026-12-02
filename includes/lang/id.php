@@ -3,7 +3,7 @@
 return [
     'site.name'        => 'Desa Wisata Tegalwaton',
     'site.description' => 'Desa wisata Tegalwaton di Tengaran, Kabupaten Semarang: arena pacuan kuda bersejarah, mata air Kali Senjoyo, dan pesona alam pegunungan.',
-    'site.logo_alt'    => 'Logo Desa Tegalwaton',
+    'site.logo_alt'    => 'Logo Kabupaten Semarang',
 
     'nav.home'      => 'Beranda',
     'nav.tentang'   => 'Tentang',

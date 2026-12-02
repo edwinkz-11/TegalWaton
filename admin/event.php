@@ -64,7 +64,7 @@ $pageLink = fn(int $target) => '?' . http_build_query($filters + ['page' => $tar
 
 $pageTitle = 'Event';
 $adminMenu = 'event';
-$pageActions = '<a href="../event.php" target="_blank" class="btn btn-ghost">Lihat di website</a><a href="event-export.php?' . e(http_build_query($filters)) . '" class="btn btn-ghost">⬇ Ekspor CSV</a><a href="event-form.php" class="btn btn-primary">+ Tambah Event</a>';
+$pageActions = '<a href="../event.php" target="_blank" class="btn btn-ghost">Lihat di website</a><a href="event-export.php?' . e(http_build_query($filters)) . '" class="btn btn-ghost">Ekspor CSV</a><a href="event-form.php" class="btn btn-primary">+ Tambah Event</a>';
 require '_header.php';
 ?>
 
@@ -109,7 +109,7 @@ require '_header.php';
                         </td>
                         <td class="px-3 py-3 whitespace-nowrap <?= $isPast ? 'text-gray-400' : '' ?>"><?= format_date($event['tanggal']) ?><?= $isPast ? '<br><span class="text-[10px]">sudah lewat</span>' : '' ?></td>
                         <td class="px-3 py-3"><span class="status-tag"><?= e(event_category_label($event['kategori'])) ?></span></td>
-                        <td class="px-3 py-3 font-medium <?= $event['status'] === 'active' ? 'text-brand-dark' : 'text-gray-500' ?>">● <?= STATUS_EVENT[$event['status']] ?? e($event['status']) ?></td>
+                        <td class="px-3 py-3 font-medium <?= $event['status'] === 'active' ? 'text-brand-dark' : 'text-gray-500' ?>"><?= STATUS_EVENT[$event['status']] ?? e($event['status']) ?></td>
                         <td class="px-3 py-3 text-xs"><?= STATUS_TIKET[$event['status_tiket']] ?? e($event['status_tiket']) ?></td>
                         <td class="px-5 py-3">
                             <div class="flex justify-end items-center gap-3 text-xs font-semibold whitespace-nowrap">

@@ -59,7 +59,7 @@ $link = fn(array $changes) => '?' . http_build_query(array_filter(array_merge($f
 
 $pageTitle = 'Pesan Masuk';
 $adminMenu = 'pesan';
-$pageActions = '<a href="' . e($link(['export' => 'csv', 'page' => ''])) . '" class="btn btn-ghost">⬇ Ekspor CSV</a>';
+$pageActions = '<a href="' . e($link(['export' => 'csv', 'page' => ''])) . '" class="btn btn-ghost">Ekspor CSV</a>';
 require '_header.php';
 ?>
 
