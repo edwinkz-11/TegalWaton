@@ -44,38 +44,32 @@ $adminMenu = 'dashboard';
 require '_header.php';
 ?>
 
-<section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-dark to-brand-deep text-white p-7 lg:p-9 mb-7">
-    <div class="absolute -right-10 -top-16 w-72 h-72 rounded-full bg-white/10"></div>
-    <div class="relative flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div>
-            <p class="text-white/70 text-xs font-semibold"><?= $dayName ?>, <?= format_date($today) ?></p>
-            <h2 class="text-2xl lg:text-3xl font-extrabold mt-1"><?= $greeting ?>, <?= e(explode(' ', $user['nama'])[0]) ?> 👋</h2>
-            <p class="text-white/80 mt-2 max-w-xl">
-                <?= $unread ? "Ada <b>$unread pesan</b> yang belum dibaca." : 'Semua pesan sudah dibaca.' ?>
-                <?= $pendingUsers ? " <b>$pendingUsers akun</b> menunggu persetujuan." : '' ?>
-            </p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-            <a href="wisata-form.php" class="btn bg-white text-brand-deep hover:bg-brand-light">+ Destinasi</a>
-            <a href="event-form.php" class="btn bg-white/15 hover:bg-white/25">+ Event</a>
-            <a href="galeri.php" class="btn bg-white/15 hover:bg-white/25">+ Galeri</a>
-        </div>
+<section class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+    <div>
+        <p class="text-gray-500 text-sm"><?= $dayName ?>, <?= format_date($today) ?></p>
+        <h2 class="font-serif text-3xl font-semibold text-gray-900 mt-1"><?= $greeting ?>, <?= e(explode(' ', $user['nama'])[0]) ?></h2>
+        <p class="text-gray-600 mt-2 max-w-xl">
+            <?= $unread ? "Ada <b>$unread pesan</b> yang belum dibaca." : 'Semua pesan sudah dibaca.' ?>
+            <?= $pendingUsers ? " <b>$pendingUsers akun</b> menunggu persetujuan." : '' ?>
+        </p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+        <a href="wisata-form.php" class="btn btn-primary">Tambah destinasi</a>
+        <a href="event-form.php" class="btn btn-ghost">Tambah event</a>
+        <a href="galeri.php" class="btn btn-ghost">Unggah galeri</a>
     </div>
 </section>
 
-<section class="grid grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-5 mb-7">
+<section class="grid grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-5 mb-8">
     <?php foreach ([
-        ['Pesan bulan ini', $messagesThisMonth, 'dari pengunjung website', 'bg-emerald-50 text-emerald-700', 'pesan', 'pesan.php'],
-        ['Belum dibaca', $unread, $unread ? 'Perlu dibalas' : 'Tidak ada antrean', $unread ? 'bg-amber-50 text-amber-700' : 'bg-gray-100 text-gray-600', 'pesan', 'pesan.php?status=baru'],
-        ['Destinasi aktif', $activeDestinations, count($upcomingEvents) . ' event mendatang', 'bg-sky-50 text-sky-700', 'wisata', 'wisata.php'],
-        ['Pengunjung website', short_number($visitors), $mediaCount . ' foto & video di galeri', 'bg-violet-50 text-violet-700', 'galeri', 'galeri.php'],
-    ] as [$label, $value, $hint, $tone, $icon, $href]): ?>
-        <a href="<?= $href ?>" class="card p-5 hover:shadow-md transition">
-            <div class="flex items-start justify-between">
-                <p class="text-xs font-semibold text-gray-500"><?= $label ?></p>
-                <span class="w-9 h-9 rounded-xl flex items-center justify-center <?= $tone ?>"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><?= $icons[$icon] ?></svg></span>
-            </div>
-            <p class="text-3xl font-extrabold text-gray-900 mt-2"><?= e($value) ?></p>
+        ['Pesan bulan ini', $messagesThisMonth, 'dari pengunjung website', 'pesan.php'],
+        ['Belum dibaca', $unread, $unread ? 'Perlu dibalas' : 'Tidak ada antrean', 'pesan.php?status=baru'],
+        ['Destinasi aktif', $activeDestinations, count($upcomingEvents) . ' event mendatang', 'wisata.php'],
+        ['Pengunjung website', short_number($visitors), $mediaCount . ' foto dan video di galeri', 'galeri.php'],
+    ] as [$label, $value, $hint, $href]): ?>
+        <a href="<?= $href ?>" class="card p-5 hover:border-brand">
+            <p class="text-sm font-medium text-gray-600"><?= $label ?></p>
+            <p class="font-serif text-4xl font-semibold text-gray-900 mt-2"><?= e($value) ?></p>
             <p class="text-xs text-gray-500 mt-1"><?= e($hint) ?></p>
         </a>
     <?php endforeach; ?>
@@ -85,13 +79,13 @@ require '_header.php';
     <section class="card p-6 xl:col-span-2">
         <div class="flex justify-between items-center mb-6">
             <div><h2 class="font-bold text-gray-900">Tren pesan masuk</h2><p class="text-xs text-gray-500">Jumlah pesan per bulan (6 bulan terakhir)</p></div>
-            <a href="pesan.php" class="text-xs font-bold text-brand-dark hover:underline">Detail →</a>
+            <a href="pesan.php" class="text-xs font-bold text-brand-dark hover:underline">Detail</a>
         </div>
         <div class="flex items-end gap-3 sm:gap-6 h-52" role="img" aria-label="Grafik pesan masuk per bulan">
             <?php foreach ($months as $month => $count): $height = $count ? max(6, round($count / $maxMonth * 100)) : 2; ?>
                 <div class="flex-1 flex flex-col items-center justify-end h-full gap-2">
                     <span class="text-xs font-bold text-gray-700"><?= $count ?: '' ?></span>
-                    <div class="w-full max-w-[56px] rounded-t-lg <?= $month === date('Y-m') ? 'bg-brand-dark' : 'bg-brand/35' ?>" style="height:<?= $height ?>%" title="<?= $count ?> pesan"></div>
+                    <div class="w-full max-w-[56px] rounded-t <?= $month === date('Y-m') ? 'bg-brand-deep' : 'bg-brand/40' ?>" style="height:<?= $height ?>%" title="<?= $count ?> pesan"></div>
                     <span class="text-[11px] text-gray-500 font-semibold"><?= month_short((int) substr($month, 5)) ?></span>
                 </div>
             <?php endforeach; ?>
@@ -101,7 +95,7 @@ require '_header.php';
                 <div>
                     <p class="text-[11px] text-gray-500"><?= t('subject.' . $subject) ?></p>
                     <div class="flex items-center gap-2 mt-1">
-                        <div class="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-brand" style="width:<?= round($count / $totalMessages * 100) ?>%"></div></div>
+                        <div class="flex-1 h-1.5 bg-gray-100 rounded overflow-hidden"><div class="h-full bg-brand" style="width:<?= round($count / $totalMessages * 100) ?>%"></div></div>
                         <span class="text-xs font-bold"><?= $count ?></span>
                     </div>
                 </div>
@@ -112,7 +106,7 @@ require '_header.php';
     <section class="card p-6">
         <div class="flex justify-between items-center mb-5">
             <h2 class="font-bold text-gray-900">Paling banyak ditanyakan</h2>
-            <a href="wisata.php" class="text-xs font-bold text-brand-dark hover:underline">Kelola →</a>
+            <a href="wisata.php" class="text-xs font-bold text-brand-dark hover:underline">Kelola</a>
         </div>
         <?php if (!$askedDestinations): ?><p class="text-gray-500">Belum ada destinasi aktif.</p><?php endif; ?>
         <ol class="space-y-4">
@@ -132,18 +126,18 @@ require '_header.php';
     <section class="card p-6 xl:col-span-2">
         <div class="flex justify-between items-center mb-4">
             <h2 class="font-bold text-gray-900">Pesan terbaru</h2>
-            <a href="pesan.php" class="text-xs font-bold text-brand-dark hover:underline">Semua →</a>
+            <a href="pesan.php" class="text-xs font-bold text-brand-dark hover:underline">Semua</a>
         </div>
         <?php if (!$latestMessages): ?><p class="text-gray-500">Belum ada pesan. Pesan dari halaman Kontak akan muncul di sini.</p><?php endif; ?>
         <ul class="divide-y divide-gray-100">
             <?php foreach ($latestMessages as $message): ?>
                 <li class="py-3 flex gap-3">
-                    <div class="w-9 h-9 rounded-full bg-brand-light text-brand-deep font-bold flex items-center justify-center shrink-0"><?= e(mb_strtoupper(mb_substr($message['nama'], 0, 1))) ?></div>
+                    <div class="w-9 h-9 rounded bg-brand-light text-brand-deep font-bold flex items-center justify-center shrink-0"><?= e(mb_strtoupper(mb_substr($message['nama'], 0, 1))) ?></div>
                     <div class="min-w-0 flex-1">
                         <div class="flex flex-wrap items-center gap-2">
                             <p class="font-semibold text-gray-900"><?= e($message['nama']) ?></p>
-                            <span class="text-[10px] font-bold bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full"><?= t('subject.' . $message['subjek']) ?></span>
-                            <?php if (!$message['dibaca']): ?><span class="text-[10px] font-bold bg-red-500 text-white px-2 py-0.5 rounded-full">BARU</span><?php endif; ?>
+                            <span class="status-tag"><?= t('subject.' . $message['subjek']) ?></span>
+                            <?php if (!$message['dibaca']): ?><span class="status-tag is-strong">Baru</span><?php endif; ?>
                             <span class="text-[11px] text-gray-400 ml-auto"><?= time_ago($message['created_at']) ?></span>
                         </div>
                         <p class="text-gray-600 text-[13px] truncate"><?= e($message['pesan']) ?></p>
@@ -156,7 +150,7 @@ require '_header.php';
     <section class="card p-6">
         <div class="flex justify-between items-center mb-4">
             <h2 class="font-bold text-gray-900">Event mendatang</h2>
-            <a href="event.php" class="text-xs font-bold text-brand-dark hover:underline">Kelola →</a>
+            <a href="event.php" class="text-xs font-bold text-brand-dark hover:underline">Kelola</a>
         </div>
         <?php if (!$upcomingEvents): ?><p class="text-gray-500">Belum ada event terjadwal.</p><?php endif; ?>
         <ul class="space-y-3">

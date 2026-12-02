@@ -6,7 +6,7 @@ $conditions = [];
 $params = [];
 if (($search = trim((string) ($_GET['q'] ?? ''))) !== '') {
     $conditions[] = '(judul LIKE ? OR lokasi LIKE ?)';
-    array_push($params, "%$search%", "%$search%");
+    array_push($params, like_pattern($search), like_pattern($search));
 }
 if (in_array($_GET['kategori'] ?? '', KATEGORI_EVENT, true)) {
     $conditions[] = 'kategori = ?';

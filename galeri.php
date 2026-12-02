@@ -65,7 +65,7 @@ $present = function (array $item): array {
         $kind = 'video';
         $source = e(asset($item['file']));
     }
-    $caption = trim($title . ($place ? ' — ' . $place : ''), ' —');
+    $caption = $title !== '' && $place !== '' ? $title . ' - ' . $place : ($title !== '' ? $title : $place);
     $attributes = 'data-zoom data-group="galeri" data-kind="' . $kind . '" data-src="' . $source . '" data-caption="' . e($caption) . '"';
     return compact('title', 'place', 'thumb', 'size', 'attributes');
 };
@@ -75,38 +75,37 @@ $activeMenu = 'galeri';
 require 'includes/header.php';
 ?>
 
-<section class="pt-20 bg-brand-deep text-white relative overflow-hidden">
-    <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-brand/40 blur-3xl"></div>
-    <div class="relative max-w-7xl mx-auto px-6 lg:px-12 pt-14 pb-10">
-        <p class="text-xs font-bold tracking-[0.18em] uppercase text-white/70 mb-3"><?= t('gallery.eyebrow') ?></p>
-        <h1 class="text-4xl md:text-5xl font-serif font-bold mb-3"><?= $destination ? e(tr($destination, 'nama')) : t('gallery.title') ?></h1>
+<div class="pt-20"></div>
+<section class="page-hero">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 pt-14 pb-10">
+        <h1 class="text-4xl font-serif font-semibold mb-3"><?= $destination ? e(tr($destination, 'nama')) : t('gallery.title') ?></h1>
         <p class="text-white/80 max-w-2xl"><?= t('gallery.lead') ?></p>
         <nav class="flex flex-wrap gap-2 mt-8" aria-label="<?= t('gallery.type_filter') ?>">
             <?php foreach (['semua', 'foto', 'video'] as $key): ?>
                 <a href="<?= $link(['tipe' => $key === 'semua' ? '' : $key, 'limit' => '']) ?>"
-                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition <?= $type === $key ? 'bg-white text-brand-deep shadow' : 'bg-white/10 text-white hover:bg-white/20' ?>">
-                    <?= t('gallery.tab_' . $key) ?> <span class="text-[11px] px-2 py-0.5 rounded-full <?= $type === $key ? 'bg-brand-light' : 'bg-white/15' ?>"><?= $counts[$key] ?></span>
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded text-sm font-semibold border <?= $type === $key ? 'bg-white text-brand-deep border-white' : 'border-white/40 text-white hover:border-white' ?>" <?= $type === $key ? 'aria-current="true"' : '' ?>>
+                    <?= t('gallery.tab_' . $key) ?> <span class="text-xs opacity-75">(<?= $counts[$key] ?>)</span>
                 </a>
             <?php endforeach; ?>
         </nav>
     </div>
 </section>
 
-<main class="max-w-7xl mx-auto px-6 lg:px-12 py-10">
+<main id="main" class="max-w-7xl mx-auto px-6 lg:px-12 py-10">
     <?php if ($destinations): ?>
         <nav class="flex flex-wrap items-center gap-2 mb-10" aria-label="<?= t('gallery.destination_filter') ?>">
-            <span class="text-xs font-bold uppercase tracking-wider text-gray-500 mr-1"><?= t('gallery.destination') ?></span>
+            <span class="text-sm font-semibold text-gray-600 mr-1"><?= t('gallery.destination') ?>:</span>
             <a href="<?= $link(['wisata' => '', 'limit' => '']) ?>" class="chip chip-sm <?= !$destination ? 'chip-active' : '' ?>"><?= t('common.all') ?></a>
             <?php foreach ($destinations as $item): ?>
                 <a href="<?= $link(['wisata' => $item['slug'], 'limit' => '']) ?>" class="chip chip-sm <?= ($destination['slug'] ?? '') === $item['slug'] ? 'chip-active' : '' ?>"><?= e(tr($item, 'nama')) ?> <span class="opacity-60"><?= $item['n'] ?></span></a>
             <?php endforeach; ?>
-            <?php if ($destination): ?><a href="wisata.php?slug=<?= e($destination['slug']) ?>" class="ml-auto text-xs font-bold text-brand-dark hover:underline"><?= t('gallery.destination_info') ?> →</a><?php endif; ?>
+            <?php if ($destination): ?><a href="wisata.php?slug=<?= e($destination['slug']) ?>" class="ml-auto link-plain"><?= t('gallery.destination_info') ?></a><?php endif; ?>
         </nav>
     <?php endif; ?>
 
     <?php if (!$items && !$highlights): ?>
         <div class="max-w-md mx-auto py-10">
-            <img src="<?= placeholder($type === 'video' ? t('gallery.no_video') : t('common.no_photo'), $destination ? tr($destination, 'nama') : t('gallery.title')) ?>" alt="" class="w-full rounded-2xl">
+            <img src="<?= placeholder($type === 'video' ? t('gallery.no_video') : t('common.no_photo'), $destination ? tr($destination, 'nama') : t('gallery.title')) ?>" alt="" class="w-full rounded">
         </div>
     <?php endif; ?>
 
@@ -114,15 +113,15 @@ require 'includes/header.php';
         <?php $bento = ['col-span-2 md:col-span-3 md:row-span-2 h-72 md:h-auto', 'h-44 md:h-auto md:col-span-2', 'h-44 md:h-auto md:col-span-1', 'h-44 md:h-auto md:col-span-1', 'h-44 md:h-auto md:col-span-2']; ?>
         <div class="grid grid-cols-2 md:grid-cols-6 md:grid-rows-2 gap-3 md:gap-4 md:h-[540px] mb-12">
             <?php foreach ($highlights as $i => $item): $view = $present($item); ?>
-                <figure <?= $view['attributes'] ?> class="g-tile reveal <?= $bento[$i] ?>">
+                <figure <?= $view['attributes'] ?> class="g-tile <?= $bento[$i] ?>">
                     <img src="<?= $view['thumb'] ?>" alt="<?= e($view['title']) ?>" class="w-full h-full object-cover" <?= $i ? 'loading="lazy"' : '' ?>>
-                    <figcaption class="g-cap"><span class="font-semibold"><?= e($view['title']) ?></span><?php if ($view['place']): ?><span class="block text-[11px] opacity-80">📍 <?= e($view['place']) ?></span><?php endif; ?></figcaption>
+                    <figcaption class="g-cap"><span class="font-semibold"><?= e($view['title']) ?></span><?php if ($view['place']): ?><span class="block text-[11px] opacity-80"><?= e($view['place']) ?></span><?php endif; ?></figcaption>
                 </figure>
             <?php endforeach; ?>
         </div>
         <?php if ($items): ?>
             <div class="flex items-center gap-4 mb-6">
-                <h2 class="text-lg font-bold text-gray-900"><?= t('gallery.all_docs') ?></h2>
+                <h2 class="font-serif text-xl font-semibold text-gray-900"><?= t('gallery.all_docs') ?></h2>
                 <div class="flex-1 h-px bg-gray-200"></div>
             </div>
         <?php endif; ?>
@@ -130,22 +129,20 @@ require 'includes/header.php';
 
     <div class="columns-2 md:columns-3 lg:columns-4 gap-3 md:gap-4">
         <?php foreach ($items as $item): $view = $present($item); [$width, $height] = $view['size']; ?>
-            <figure <?= $view['attributes'] ?> class="g-tile reveal mb-3 md:mb-4 break-inside-avoid">
+            <figure <?= $view['attributes'] ?> class="g-tile mb-3 md:mb-4 break-inside-avoid">
                 <img src="<?= $view['thumb'] ?>" alt="<?= e($view['title']) ?>" width="<?= $width ?>" height="<?= $height ?>" loading="lazy" class="w-full h-auto block">
                 <?php if ($item['tipe'] === 'video'): ?>
-                    <span class="absolute top-3 left-3 bg-black/60 text-white text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full">Video</span>
-                    <span class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                        <span class="w-14 h-14 rounded-full bg-white/90 text-brand-deep text-xl flex items-center justify-center pl-1 shadow-lg">▶</span>
-                    </span>
+                    <span class="media-badge"><?= t('common.video') ?></span>
+                    <span class="play-mark"><span><?= t('common.play') ?></span></span>
                 <?php endif; ?>
-                <figcaption class="g-cap"><span class="font-semibold"><?= e($view['title']) ?></span><?php if ($view['place'] && !$destination): ?><span class="block text-[11px] opacity-80">📍 <?= e($view['place']) ?></span><?php endif; ?></figcaption>
+                <figcaption class="g-cap"><span class="font-semibold"><?= e($view['title']) ?></span><?php if ($view['place'] && !$destination): ?><span class="block text-[11px] opacity-80"><?= e($view['place']) ?></span><?php endif; ?></figcaption>
             </figure>
         <?php endforeach; ?>
     </div>
 
     <?php if ($remaining > count($items)): ?>
         <div class="text-center mt-10">
-            <a href="<?= $link(['limit' => $limit + 16]) ?>" data-keep-scroll class="inline-flex items-center gap-2 px-7 py-3 rounded-full font-bold text-brand-deep border-2 border-brand-deep hover:bg-brand-deep hover:text-white transition">
+            <a href="<?= $link(['limit' => $limit + 16]) ?>" data-keep-scroll class="btn btn-outline">
                 <?= t('gallery.load_more') ?> <span class="text-xs font-semibold opacity-70">(<?= t('gallery.remaining', $remaining - count($items)) ?>)</span>
             </a>
         </div>

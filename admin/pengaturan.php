@@ -53,13 +53,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             execute('UPDATE users SET password = ? WHERE id = ?', [password_hash($new, PASSWORD_DEFAULT), current_user()['id']]);
             session_regenerate_id(true);
+            unset($_SESSION['must_change_password']);
             flash('success', 'Password berhasil diganti.');
             redirect('pengaturan.php');
         }
     }
 }
 
-$usingDefaultPassword = password_verify('admin123', (string) query_value('SELECT password FROM users WHERE id = ?', [current_user()['id']]));
+$usingDefaultPassword = password_verify(DEFAULT_ADMIN_PASSWORD, (string) query_value('SELECT password FROM users WHERE id = ?', [current_user()['id']]));
 
 $pageTitle = 'Pengaturan';
 $adminMenu = 'pengaturan';
@@ -67,7 +68,7 @@ require '_header.php';
 ?>
 
 <?php if ($usingDefaultPassword): ?>
-    <div role="alert" class="bg-amber-50 border border-amber-200 text-amber-900 px-4 py-3 rounded-xl mb-6 text-sm font-medium max-w-6xl">Akun ini masih memakai password bawaan. Segera ganti password di bawah.</div>
+    <div role="alert" class="bg-gray-50 border border-gray-300 text-gray-900 px-4 py-3 rounded mb-6 text-sm font-medium max-w-6xl">Akun ini masih memakai password bawaan. Segera ganti password di bawah.</div>
 <?php endif; ?>
 
 <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 max-w-6xl">

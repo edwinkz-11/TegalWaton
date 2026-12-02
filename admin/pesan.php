@@ -38,7 +38,7 @@ $params = [];
 if ($status)        { $conditions[] = 'm.dibaca = ?'; $params[] = $status === 'dibaca' ? 1 : 0; }
 if ($subject)       { $conditions[] = 'm.subjek = ?'; $params[] = $subject; }
 if ($destinationId) { $conditions[] = 'm.wisata_id = ?'; $params[] = $destinationId; }
-if ($search !== '') { $conditions[] = '(m.nama LIKE ? OR m.kontak LIKE ? OR m.pesan LIKE ?)'; array_push($params, "%$search%", "%$search%", "%$search%"); }
+if ($search !== '') { $conditions[] = '(m.nama LIKE ? OR m.kontak LIKE ? OR m.pesan LIKE ?)'; array_push($params, like_pattern($search), like_pattern($search), like_pattern($search)); }
 $where = $conditions ? 'WHERE ' . implode(' AND ', $conditions) : '';
 
 if (($_GET['export'] ?? '') === 'csv') {
@@ -105,14 +105,14 @@ require '_header.php';
                 <div>
                     <p class="font-semibold text-gray-900 flex flex-wrap items-center gap-2">
                         <?= e($message['nama']) ?>
-                        <span class="text-[10px] font-bold bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full"><?= t('subject.' . $message['subjek']) ?></span>
-                        <?php if (!$message['dibaca']): ?><span class="text-[10px] bg-red-500 text-white rounded-full px-2 py-0.5">BARU</span><?php endif; ?>
+                        <span class="status-tag"><?= t('subject.' . $message['subjek']) ?></span>
+                        <?php if (!$message['dibaca']): ?><span class="status-tag is-strong">Baru</span><?php endif; ?>
                     </p>
-                    <p class="text-xs text-gray-600 mt-0.5"><?= e($message['kontak']) ?> · <?= format_date($message['created_at']) ?>, <?= date('H:i', strtotime($message['created_at'])) ?> (<?= time_ago($message['created_at']) ?>)</p>
+                    <p class="text-xs text-gray-600 mt-0.5"><?= e($message['kontak']) ?> | <?= format_date($message['created_at']) ?>, <?= date('H:i', strtotime($message['created_at'])) ?> (<?= time_ago($message['created_at']) ?>)</p>
                     <?php if ($message['wisata_nama'] || $message['event_judul']): ?>
                         <p class="text-xs mt-1 flex flex-wrap gap-2">
-                            <?php if ($message['wisata_nama']): ?><a href="../wisata.php?slug=<?= e($message['wisata_slug']) ?>" target="_blank" class="text-brand-dark font-semibold hover:underline">📍 <?= e($message['wisata_nama']) ?></a><?php endif; ?>
-                            <?php if ($message['event_judul']): ?><span class="text-indigo-700 font-semibold">🎟️ <?= e($message['event_judul']) ?></span><?php endif; ?>
+                            <?php if ($message['wisata_nama']): ?><a href="../wisata.php?slug=<?= e($message['wisata_slug']) ?>" target="_blank" class="text-brand-dark font-semibold underline underline-offset-2">Destinasi: <?= e($message['wisata_nama']) ?></a><?php endif; ?>
+                            <?php if ($message['event_judul']): ?><span class="text-gray-700 font-semibold">Event: <?= e($message['event_judul']) ?></span><?php endif; ?>
                         </p>
                     <?php endif; ?>
                 </div>

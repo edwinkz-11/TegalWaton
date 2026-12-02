@@ -100,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $pageTitle = $id ? 'Edit Destinasi' : 'Tambah Destinasi';
 $adminMenu = 'wisata';
-$pageActions = '<a href="wisata.php" class="btn btn-ghost">← Kembali</a>';
+$pageActions = '<a href="wisata.php" class="btn btn-ghost">Kembali</a>';
 require '_header.php';
 
 $field = function (string $name, string $label, string $type = 'text', string $placeholder = '', string $hint = '') use ($wisata, $errors, $fields) {
@@ -171,7 +171,7 @@ $field = function (string $name, string $label, string $type = 'text', string $p
             <div><label class="label" for="status">Status</label>
                 <select id="status" name="status" class="inp"><option value="aktif" <?= $wisata['status'] === 'aktif' ? 'selected' : '' ?>>Aktif (tampil di website)</option><option value="nonaktif" <?= $wisata['status'] === 'nonaktif' ? 'selected' : '' ?>>Nonaktif (disembunyikan)</option></select></div>
             <div><label class="label" for="urutan">Urutan tampil</label><input id="urutan" type="number" min="0" max="999" name="urutan" value="<?= (int) $wisata['urutan'] ?>" class="inp"><p class="hint">Angka kecil tampil lebih dulu.</p></div>
-            <label class="flex items-center gap-2 font-semibold"><input type="checkbox" name="unggulan" value="1" <?= $wisata['unggulan'] ? 'checked' : '' ?> class="w-4 h-4 accent-brand-dark"> ★ Destinasi unggulan (tampil di beranda)</label>
+            <label class="flex items-center gap-2 font-semibold"><input type="checkbox" name="unggulan" value="1" <?= $wisata['unggulan'] ? 'checked' : '' ?> class="w-4 h-4 accent-brand-dark"> Destinasi unggulan (tampil di beranda)</label>
         </section>
 
         <section class="card p-6 space-y-4">
@@ -192,7 +192,7 @@ $field = function (string $name, string $label, string $type = 'text', string $p
             <?php endif; ?>
             <input type="file" name="galeri[]" multiple accept="image/jpeg,image/png,image/webp" class="file-input" data-preview="galleryPreview" aria-label="Tambah foto galeri">
             <div id="galleryPreview" class="grid grid-cols-4 gap-2"></div>
-            <p class="hint">Bisa memilih beberapa foto sekaligus.<?= $id ? ' <a href="galeri.php?wisata=' . $id . '" class="text-brand-dark font-semibold">Kelola di menu Galeri →</a>' : '' ?></p>
+            <p class="hint">Bisa memilih beberapa foto sekaligus.<?= $id ? ' <a href="galeri.php?wisata=' . $id . '" class="text-brand-dark font-semibold">Kelola di menu Galeri</a>' : '' ?></p>
         </section>
 
         <div class="grid grid-cols-2 gap-2">
